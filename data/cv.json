@@ -1,0 +1,143 @@
+{
+  "personal": {
+    "name": "Paul Yarrow",
+    "email": "paul@paulyarrow.com",
+    "phone": "07595 301201"
+  },
+  "summary": "I'm an experienced software practitioner with a track record of taking products from concept to production. At Xplore I architected the entire software platform, including highly scalable Azure-based cloud APIs, websites, in-store embedded payment terminal software and everything required to run a complex e-Money payment system. A system that has conducted over £1M in transactions to date. I have hands-on experience of AI-assisted and agentic AI development, and enjoy leveraging these tools to increase the productivity of our team.",
+  "skills": [
+    {
+      "category": "Server-side",
+      "items": [".NET", "C#", "Web API", "RESTful Services", "Entity Framework Code First", "SQL Server"]
+    },
+    {
+      "category": "Web / App",
+      "items": ["React", "JavaScript", "TypeScript", "React Native"]
+    },
+    {
+      "category": "Azure / DevOps",
+      "items": ["App Services", "WebJobs", "SQL Azure", "CosmosDB", "Service Bus", "Key Vaults", "Functions", "Logic Apps"]
+    },
+    {
+      "category": "Quality / Agility",
+      "items": ["Scrum", "Kanban", "Bitrise", "Git / Azure CI/CD", "Cursor", "Claude", "Codex"]
+    },
+    {
+      "category": "Leadership",
+      "items": ["Managing capacity and people", "Hiring and interviewing", "Technical strategy", "Product direction", "Project management", "Working with consultants, agencies and investors"]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Career Break",
+      "company": "",
+      "startDate": "2026-01",
+      "endDate": "2026-03",
+      "current": false,
+      "summary": "Took a career break to spend some time with my family.",
+      "highlights": []
+    },
+    {
+      "title": "Development Lead",
+      "company": "Xplore",
+      "location": "Bournemouth, Dorset",
+      "startDate": "2013-07",
+      "endDate": "2025-12",
+      "current": false,
+      "summary": "Creating a local payment app to encourage spending in local independent businesses. Co-founder, and established the development team at Xplore.",
+      "highlights": [
+        "Lead developer responsible for the full software stack including database, services, website, smartphone apps, API, hosting infrastructure and app release process",
+        "Own and prioritise the user story backlog with internal stakeholders",
+        "Embrace agentic AI development using Cursor, Claude, Codex and other AI tools"
+      ],
+      "projects": [
+        {
+          "name": "Xplore Core Platform",
+          "description": "The core platform on which Xplore runs. Initially designed as a directory of independent businesses, it's evolved to include payments, loyalty, gift cards and more.",
+          "highlights": [
+            "Conceived and developed the full stack using .NET technologies. Hosted on Azure and designed from the outset to work at scale.",
+            "Microsoft ASP.NET WebAPI and Entity Framework Code-first",
+            "Developed iteratively from user stories with unit tests, automated UI and API tests, Continuous Integration and Continuous Delivery",
+            "Fully scalable and hosted as Azure App Services",
+            "Hired, interviewed and led a development team. Coordinated with external agencies, consultants and contractors.",
+            "Integrated with third-party SaaS services (e.g. Stripe) to provide CRM and Sales pipeline tools for the sales and marketing teams"
+          ]
+        },
+        {
+          "name": "Xplore Pay",
+          "description": "A mobile payment platform, allowing customers to pay for products and services using a pre-paid balance on their mobile phone, and receive loyalty points for doing so.",
+          "highlights": [
+            "Architected, developed and project managed Xplore's mobile payment platform. Users top-up using either a debit card or open banking transfer, and then spend in store by showing a QR code or using an NFC card. Over £1M has been spent in independent stores using this system, across hundreds of independent businesses.",
+            "Created an extensive user story map to understand the full life cycle of all actors of the system",
+            "Initially project managed an external e-Money development team to create initial APIs",
+            "Subsequently architected the entire e-money system in-house, developing the ledger, settlement process, user payment and top-up features singlehandedly",
+            "Procured, deployed and remotely administered hundreds of payment terminals, running our payment app on-device",
+            "Worked with Apple in London to build and deliver Apple Wallet NFC passes for in-store payment and loyalty, the first combined payment-and-loyalty Apple Wallet Pass in the UK"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Technical Director",
+      "company": "Taptiva Ltd",
+      "location": "Bournemouth, Dorset",
+      "startDate": "2011-12",
+      "endDate": "2013-07",
+      "current": false,
+      "summary": "Created next generation touch-enabled websites for mobile devices. Co-founded Taptiva as technical director and was responsible for all software development and website hosting within the company.",
+      "highlights": [
+        "Designed and developed the core Taptiva product, including user experience and software architecture",
+        "Created and evolved plans for the business alongside the sales director",
+        "Undertook professional services requirements and development work including on and offsite meetings with clients"
+      ]
+    },
+    {
+      "title": "Principal Software Engineer",
+      "company": "Alterian Plc",
+      "location": "Poole, Dorset",
+      "startDate": "2002-07",
+      "endDate": "2011-12",
+      "current": false,
+      "summary": "Formerly Immediacy Ltd and Mediasurface Plc. Helped build the leading .NET CMS in the UK. Joined Immediacy as an early-stage employee and played a significant role in the success of the company, helping shape the Immediacy product to become the leading .NET based CMS in the UK at the time.",
+      "highlights": [
+        "Frequently customer facing. Conducted on-site client visits to perform installations and assisted with 2nd and 3rd line support.",
+        "Involved in all areas of software development, including requirements elicitation, UI design, development, testing, documentation, support and on-site client visits",
+        "Active participant in the team's agile Scrum process, including stand-ups, sprint meetings, test-driven development, continuous integration, pair programming and occasionally acted as Scrum Master",
+        "Mentored junior developers by pair programming and conducting workshops"
+      ],
+      "projects": [
+        {
+          "name": "Immediacy CMS Editor Application",
+          "description": "The Immediacy Editor is a web-based rich client AJAX application that emulates Microsoft Word in appearance. It is used to author and manage pages within a website.",
+          "highlights": [
+            "Developed using HTML, JavaScript, ASP.NET, Visual Basic ActiveX controls and SQL Server.",
+            "Involved in all areas of development of the Immediacy product, spending most time on the Immediacy Editor, adding features such as XHTML Compliance, Accessibility Compliance, Image Editing and Management, Table Editing, Spell Checking and Bookmarking."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "qualification": "BSc (Hons) Software Engineering Management",
+      "institution": "Bournemouth University",
+      "startYear": 1994,
+      "endYear": 1998,
+      "description": "Highly vocational degree course that focused on both the technical and business skills required to succeed in the Software Industry. Included a one year placement at Marconi where I improved processes by creating a UI testing framework using Motif. Led a final year group project to gain a first class project mark."
+    }
+  ],
+  "interests": [
+    {
+      "name": "Vintage fountain pen restoring",
+      "description": "As an antidote to living in a digital world, I enjoy bringing old fountain pens back to life. I find the practise of journalling in notebooks a great compliment to screen-based working."
+    },
+    {
+      "name": "The outdoors",
+      "description": "I love walking and cycling and have hiked quite a few long-distance footpaths in the UK. I'm a passionate believer in protecting the natural world and its biodiversity."
+    },
+    {
+      "name": "Jazz music",
+      "description": "I attend local jazz events and love listening to live bands play in the company of friends."
+    }
+  ]
+}
