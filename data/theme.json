@@ -1,11 +1,11 @@
 {
-  "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  "fontFamily": "'Gill Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   "fontUrl": "",
-  "baseFontSize": "14px",
+  "baseFontSize": "16px",
   "lineHeight": "1.6",
   "pageWidth": "800px",
   "pagePadding": "40px 48px",
-  "accentColor": "#2c5282",
+  "accentColor": "#FF9316",
   "textColor": "#1a1a1a",
   "bodyColor": "#2d3748",
   "mutedColor": "#718096",
@@ -13,6 +13,9 @@
   "borderColor": "#e2e8f0",
   "chipBg": "#edf2f7",
   "chipColor": "#2d3748",
-  "headingSize": "1.1em",
-  "nameSize": "2.2em"
+  "roleColor": "#FF9316",
+  "roleSize": "1.3em",
+  "summarySize": "0.9em",
+  "headingSize": "1.5em",
+  "nameSize": "3em"
 }

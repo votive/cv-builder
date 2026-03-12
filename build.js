@@ -75,8 +75,12 @@ const THEME_DEFAULTS = {
   borderColor:  '#e2e8f0',
   chipBg:       '#edf2f7',
   chipColor:    '#2d3748',
+  roleColor:    '#2c5282',
+  roleSize:     '1em',
+  summarySize:  '0.9em',
   headingSize:  '1.1em',
   nameSize:     '2.2em',
+  contactSize:  '1em',
 };
 
 function loadTheme(themePath) {
@@ -107,8 +111,12 @@ function themeToCSS(t) {
     --border:        ${t.borderColor};
     --chip-bg:       ${t.chipBg};
     --chip-color:    ${t.chipColor};
+    --role-color:    ${t.roleColor};
+    --role-size:     ${t.roleSize};
+    --summary-size:  ${t.summarySize};
     --heading-size:  ${t.headingSize};
-    --name-size:     ${t.nameSize};`.trim();
+    --name-size:     ${t.nameSize};
+    --contact-size:  ${t.contactSize};`.trim();
 }
 
 // ---------------------------------------------------------------------------
@@ -166,7 +174,7 @@ function renderExperience(experience) {
   return experience.map(entry => {
     const hasCompany = entry.company && entry.company.trim();
     const titleLine  = hasCompany
-      ? `<span class="role-title">${esc(entry.title)}</span>, <span class="role-company">${esc(entry.company)}</span>`
+      ? `<span class="role-title">${esc(entry.title)}<span class="role-sep">, </span>${esc(entry.company)}</span>`
       : `<span class="role-title">${esc(entry.title)}</span>`;
     const meta = [dateRange(entry), entry.location].filter(Boolean).join(' &nbsp;·&nbsp; ');
     const highlights = entry.highlights && entry.highlights.length
@@ -183,6 +191,7 @@ function renderExperience(experience) {
         <div class="entry-meta">${meta}</div>
       </div>
       ${entry.summary ? `<p class="entry-summary">${esc(entry.summary)}</p>` : ''}
+      ${entry.summary && (highlights || projects) ? `<hr class="entry-rule">` : ''}
       ${highlights}
       ${projects}
     </div>`;
@@ -261,22 +270,21 @@ function buildHTML(cv, theme) {
     .cv-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--border);
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
     }
 
     h1 {
       font-size: var(--name-size);
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 400;
+      color: var(--text);
       letter-spacing: -0.5px;
     }
 
     .contact {
       text-align: right;
-      font-size: 13px;
+      font-size: var(--contact-size);
       color: var(--subtle);
       display: flex;
       flex-direction: column;
@@ -291,13 +299,11 @@ function buildHTML(cv, theme) {
 
     h2 {
       font-size: var(--heading-size);
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 400;
+      color: var(--text);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 12px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
     }
 
     /* Summary */
@@ -348,10 +354,9 @@ function buildHTML(cv, theme) {
       gap: 4px;
     }
 
-    .entry-title { font-weight: 600; font-size: 1em; }
+    .entry-title { font-weight: 600; font-size: var(--role-size); }
 
-    .role-title   { color: var(--accent); }
-    .role-company { color: var(--text); }
+    .role-title { color: var(--role-color); }
 
     .entry-meta {
       font-size: 12px;
@@ -362,8 +367,14 @@ function buildHTML(cv, theme) {
     .entry-summary {
       color: var(--subtle);
       font-style: italic;
-      margin-bottom: 6px;
-      font-size: 13px;
+      margin-bottom: 10px;
+      font-size: var(--summary-size);
+    }
+
+    .entry-rule {
+      border: none;
+      border-top: 1px dotted var(--border);
+      margin: 8px 0 10px;
     }
 
     ul {
