@@ -3,6 +3,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import Handlebars from 'handlebars';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -27,7 +28,11 @@ function parseArgs() {
     ? resolve(process.cwd(), get('--theme'))
     : resolve(__dirname, 'data/theme.json');
 
-  return { format, themePath };
+  const templatePath = get('--template')
+    ? resolve(process.cwd(), get('--template'))
+    : resolve(__dirname, 'templates/cv.hbs');
+
+  return { format, themePath, templatePath };
 }
 
 // ---------------------------------------------------------------------------
@@ -137,347 +142,25 @@ function dateRange(entry) {
 }
 
 // ---------------------------------------------------------------------------
-// HTML renderers
+// Handlebars helpers
 // ---------------------------------------------------------------------------
 
-function esc(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function renderSkills(skills) {
-  return skills.map(group => `
-    <div class="skill-row">
-      <span class="skill-category">${esc(group.category)}</span>
-      <span class="skill-chips">
-        ${group.items.map(item => `<span class="chip">${esc(item)}</span>`).join('')}
-      </span>
-    </div>`).join('\n');
-}
-
-function renderProject(project) {
-  const highlights = project.highlights.length
-    ? `<ul>${project.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`
-    : '';
-  return `
-    <div class="project">
-      <div class="project-name">${esc(project.name)}</div>
-      <p class="project-desc">${esc(project.description)}</p>
-      ${highlights}
-    </div>`;
-}
-
-function renderExperience(experience) {
-  return experience.map(entry => {
-    const hasCompany = entry.company && entry.company.trim();
-    const titleLine  = hasCompany
-      ? `<span class="role-title">${esc(entry.title)}<span class="role-sep">, </span>${esc(entry.company)}</span>`
-      : `<span class="role-title">${esc(entry.title)}</span>`;
-    const meta = [dateRange(entry), entry.location].filter(Boolean).join(' &nbsp;·&nbsp; ');
-    const highlights = entry.highlights && entry.highlights.length
-      ? `<ul>${entry.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>`
-      : '';
-    const projects = entry.projects && entry.projects.length
-      ? `<div class="projects-section"><h4>Key Projects</h4>${entry.projects.map(renderProject).join('')}</div>`
-      : '';
-
-    return `
-    <div class="experience-entry">
-      <div class="entry-header">
-        <div class="entry-title">${titleLine}</div>
-        <div class="entry-meta">${meta}</div>
-      </div>
-      ${entry.summary ? `<p class="entry-summary">${esc(entry.summary)}</p>` : ''}
-      ${entry.summary && (highlights || projects) ? `<hr class="entry-rule">` : ''}
-      ${highlights}
-      ${projects}
-    </div>`;
-  }).join('\n');
-}
-
-function renderEducation(education) {
-  return education.map(entry => `
-    <div class="education-entry">
-      <div class="entry-header">
-        <div class="entry-title">
-          <span class="role-title">${esc(entry.qualification)}</span>
-        </div>
-        <div class="entry-meta">${entry.startYear} – ${entry.endYear}</div>
-      </div>
-      <div class="edu-institution">${esc(entry.institution)}</div>
-      ${entry.description ? `<p>${esc(entry.description)}</p>` : ''}
-    </div>`).join('\n');
-}
-
-function renderInterests(interests) {
-  return `<ul>${interests.map(i =>
-    `<li><strong>${esc(i.name)}:</strong> ${esc(i.description)}</li>`
-  ).join('')}</ul>`;
-}
+Handlebars.registerHelper('formatDate', (yyyyMM) => formatDate(yyyyMM));
+Handlebars.registerHelper('dateRange',  (entry)  => dateRange(entry));
+Handlebars.registerHelper('hasContent', (arr)    => Array.isArray(arr) && arr.length > 0);
 
 // ---------------------------------------------------------------------------
-// Full HTML document
+// Template renderer
 // ---------------------------------------------------------------------------
 
-function buildHTML(cv, theme) {
-  const { personal, summary, skills, experience, education, interests } = cv;
-
-  const contactParts = [
-    personal.email    ? `<a href="mailto:${esc(personal.email)}">${esc(personal.email)}</a>` : null,
-    personal.phone    ? `<span>${esc(personal.phone)}</span>` : null,
-    personal.location ? `<span>${esc(personal.location)}</span>` : null,
-    personal.website  ? `<a href="${esc(personal.website)}">${esc(personal.website)}</a>` : null,
-    personal.linkedin ? `<a href="${esc(personal.linkedin)}">${esc(personal.linkedin)}</a>` : null,
-  ].filter(Boolean);
-
+function renderTemplate(cv, theme, templatePath) {
+  const source   = readFileSync(templatePath, 'utf8');
+  const template = Handlebars.compile(source);
+  const themeCSS   = themeToCSS(theme);
   const fontImport = theme.fontUrl
-    ? `<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="${esc(theme.fontUrl)}">`
+    ? `<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="stylesheet" href="${theme.fontUrl}">`
     : '';
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(personal.name)} — CV</title>
-  ${fontImport}
-  <style>
-    :root {
-      ${themeToCSS(theme)}
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-family);
-      font-size: var(--base-font-size);
-      line-height: var(--line-height);
-      color: var(--text);
-      background: #fff;
-    }
-
-    .page {
-      max-width: var(--page-width);
-      margin: 0 auto;
-      padding: var(--page-padding);
-    }
-
-    /* Header */
-    .cv-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-    }
-
-    h1 {
-      font-size: var(--name-size);
-      font-weight: 400;
-      color: var(--text);
-      letter-spacing: -0.5px;
-    }
-
-    .contact {
-      text-align: right;
-      font-size: var(--contact-size);
-      color: var(--subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .contact a { color: var(--accent); text-decoration: none; }
-    .contact a:hover { text-decoration: underline; }
-
-    /* Sections */
-    section { margin-bottom: 28px; }
-
-    h2 {
-      font-size: var(--heading-size);
-      font-weight: 400;
-      color: var(--text);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-    }
-
-    /* Summary */
-    .summary p { color: var(--body); }
-
-    /* Skills */
-    .skill-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 7px;
-      flex-wrap: wrap;
-    }
-
-    .skill-category {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-      min-width: 110px;
-    }
-
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .chip {
-      background: var(--chip-bg);
-      color: var(--chip-color);
-      font-size: 12px;
-      padding: 2px 9px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-
-    /* Experience */
-    .experience-entry {
-      margin-bottom: 22px;
-      page-break-inside: avoid;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 4px;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .entry-title { font-weight: 600; font-size: var(--role-size); }
-
-    .role-title { color: var(--role-color); }
-
-    .entry-meta {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .entry-summary {
-      color: var(--subtle);
-      font-style: italic;
-      margin-bottom: 10px;
-      font-size: var(--summary-size);
-    }
-
-    .entry-rule {
-      border: none;
-      border-top: 1px dotted var(--border);
-      margin: 8px 0 10px;
-    }
-
-    ul {
-      padding-left: 18px;
-      margin: 6px 0;
-    }
-
-    li { margin-bottom: 3px; color: var(--body); }
-
-    /* Projects */
-    .projects-section {
-      margin-top: 12px;
-      padding-left: 16px;
-      border-left: 3px solid var(--border);
-    }
-
-    h4 {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .project { margin-bottom: 14px; }
-
-    .project-name {
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--body);
-      margin-bottom: 2px;
-    }
-
-    .project-desc {
-      font-style: italic;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    /* Education */
-    .education-entry { margin-bottom: 16px; page-break-inside: avoid; }
-
-    .edu-institution {
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    /* Interests */
-    .interests-list { list-style: none; padding: 0; }
-    .interests-list li { margin-bottom: 4px; }
-
-    /* Print */
-    @media print {
-      body { font-size: 12px; }
-      .page { padding: 0; max-width: 100%; }
-      h1 { font-size: 1.8em; }
-      .experience-entry, .education-entry { page-break-inside: avoid; }
-      a { color: inherit; text-decoration: none; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-
-    <header class="cv-header">
-      <h1>${esc(personal.name)}</h1>
-      <div class="contact">
-        ${contactParts.join('\n        ')}
-      </div>
-    </header>
-
-    <section class="summary">
-      <h2>Summary</h2>
-      <p>${esc(summary)}</p>
-    </section>
-
-    <section class="skills">
-      <h2>Skills</h2>
-      ${renderSkills(skills)}
-    </section>
-
-    <section class="experience">
-      <h2>Experience</h2>
-      ${renderExperience(experience)}
-    </section>
-
-    <section class="education">
-      <h2>Education</h2>
-      ${renderEducation(education)}
-    </section>
-
-    ${interests && interests.length ? `
-    <section class="interests">
-      <h2>Personal Interests</h2>
-      ${renderInterests(interests)}
-    </section>` : ''}
-
-  </div>
-</body>
-</html>`;
+  return template({ cv, themeCSS, fontImport });
 }
 
 // ---------------------------------------------------------------------------
@@ -498,7 +181,9 @@ async function writePDF(htmlPath) {
   const browser = await puppeteer.launch({ headless: true });
   try {
     const page = await browser.newPage();
+    await page.emulateMediaType('screen');
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle0' });
+    await page.addStyleTag({ content: '.page { padding: 0; }' });
     await page.pdf({
       path: outPath,
       format: 'A4',
@@ -516,10 +201,10 @@ async function writePDF(htmlPath) {
 // ---------------------------------------------------------------------------
 
 async function main() {
-  const { format, themePath } = parseArgs();
+  const { format, themePath, templatePath } = parseArgs();
   const cv    = loadAndValidate();
   const theme = loadTheme(themePath);
-  const html  = buildHTML(cv, theme);
+  const html  = renderTemplate(cv, theme, templatePath);
   const htmlPath = writeHTML(html);
 
   if (format === 'pdf' || format === 'all') {

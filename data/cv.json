@@ -8,7 +8,14 @@
   "skills": [
     {
       "category": "Server-side",
-      "items": [".NET", "C#", "Web API", "RESTful Services", "Entity Framework Code First", "SQL Server"]
+      "items": [
+        ".NET",
+        "C#",
+        "Web API",
+        "RESTful Services",
+        "Entity Framework Code First",
+        "SQL Server"
+      ]
     },
     {
       "category": "Web / App",
@@ -16,15 +23,38 @@
     },
     {
       "category": "Azure / DevOps",
-      "items": ["App Services", "WebJobs", "SQL Azure", "CosmosDB", "Service Bus", "Key Vaults", "Functions", "Logic Apps"]
+      "items": [
+        "App Services",
+        "WebJobs",
+        "SQL Azure",
+        "CosmosDB",
+        "Service Bus",
+        "Key Vaults",
+        "Functions",
+        "Logic Apps"
+      ]
     },
     {
       "category": "Quality / Agility",
-      "items": ["Scrum", "Kanban", "Bitrise", "Git / Azure CI/CD", "Cursor", "Claude", "Codex"]
+      "items": [
+        "Scrum",
+        "Kanban",
+        "Bitrise",
+        "Git / Azure CI/CD",
+        "Cursor",
+        "Claude",
+        "Codex"
+      ]
     },
     {
       "category": "Leadership",
-      "items": ["Managing capacity and people", "Hiring and interviewing", "Technical strategy", "Product direction", "Project management", "Working with consultants, agencies and investors"]
+      "items": [
+        "Managing capacity and people",
+        "Hiring and interviewing",
+        "Technical strategy",
+        "Project management",
+        "Working with consultants, agencies and investors"
+      ]
     }
   ],
   "experience": [

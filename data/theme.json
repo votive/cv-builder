@@ -1,7 +1,7 @@
 {
-  "fontFamily": "'Gill Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-  "fontUrl": "",
-  "baseFontSize": "16px",
+  "fontFamily": "'Lato', 'Gill Sans', sans-serif",
+  "fontUrl": "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap",
+  "baseFontSize": "12px",
   "lineHeight": "1.6",
   "pageWidth": "800px",
   "pagePadding": "40px 48px",

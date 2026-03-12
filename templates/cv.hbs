@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{cv.personal.name}} — CV</title>
+  {{{fontImport}}}
+  <style>
+    :root {
+      {{{themeCSS}}}
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-weight: 400;
+      font-family: var(--font-family);
+      font-size: var(--base-font-size);
+      line-height: var(--line-height);
+      color: var(--text);
+      background: #fff;
+    }
+
+    .page {
+      max-width: var(--page-width);
+      margin: 0 auto;
+      padding: var(--page-padding);
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+
+    h1 {
+      font-size: var(--name-size);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      line-height: 1em;
+    }
+
+    .contact {
+      text-align: right;
+      font-size: var(--contact-size);
+      color: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact a { color: var(--accent); text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section { margin-bottom: 28px; }
+
+    h2 {
+      font-size: var(--heading-size);
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Summary */
+    .summary p { color: var(--body); }
+
+    /* Skills */
+    .skill-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .skill-category {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      min-width: 110px;
+      text-align: right;
+    }
+
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--chip-color);
+      font-size: 10px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Experience */
+    .experience-entry {
+      margin-bottom: 22px;
+      page-break-inside: avoid;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .entry-title { font-weight: 700; font-size: var(--role-size); }
+
+    .role-title { color: var(--role-color); }
+
+    .entry-meta {
+      font-size: var(--summary-size);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-summary {
+      color: var(--subtle);
+      font-style: italic;
+      margin-bottom: 10px;
+      font-size: var(--summary-size);
+    }
+
+    .entry-rule {
+      border: none;
+      border-top: 1px dotted var(--border);
+      margin: 8px 0 10px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 6px 0;
+    }
+
+    li { margin-bottom: 3px; color: var(--body); }
+
+    /* Projects */
+    .projects-section {
+      margin-top: 12px;
+      padding-left: 16px;
+      border-left: 3px solid var(--border);
+    }
+
+    h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project { margin-bottom: 14px; }
+
+    .project-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 2px;
+    }
+
+    .project-desc {
+      font-style: italic;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Education */
+    .education-entry { margin-bottom: 16px; page-break-inside: avoid; }
+
+    .edu-institution {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* Interests */
+    .interests-list { list-style: none; padding: 0; }
+    .interests-list li { margin-bottom: 4px; }
+
+    /* Print */
+    @media print {
+      body { font-size: 12px; }
+      .page { padding: 0; max-width: 100%; }
+      h1 { font-size: 1.8em; }
+      .experience-entry, .education-entry { page-break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="cv-header">
+      <h1>{{cv.personal.name}}</h1>
+      <div class="contact">
+        {{#if cv.personal.email}}<a href="mailto:{{cv.personal.email}}">{{cv.personal.email}}</a>{{/if}}
+        {{#if cv.personal.phone}}<span>{{cv.personal.phone}}</span>{{/if}}
+        {{#if cv.personal.location}}<span>{{cv.personal.location}}</span>{{/if}}
+        {{#if cv.personal.website}}<a href="{{cv.personal.website}}">{{cv.personal.website}}</a>{{/if}}
+        {{#if cv.personal.linkedin}}<a href="{{cv.personal.linkedin}}">{{cv.personal.linkedin}}</a>{{/if}}
+      </div>
+    </header>
+
+    <section class="summary">
+      <h2>Summary</h2>
+      <p>{{cv.summary}}</p>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      {{#each cv.skills}}
+        <div class="skill-row">
+          <span class="skill-category">{{this.category}}</span>
+          <span class="skill-chips">
+            {{#each this.items}}<span class="chip">{{this}}</span>{{/each}}
+          </span>
+        </div>
+      {{/each}}
+    </section>
+
+    <section class="experience">
+      <h2>Experience</h2>
+      {{#each cv.experience}}
+        <div class="experience-entry">
+          <div class="entry-header">
+            <div class="entry-title">
+              {{#if this.company}}
+                <span class="role-title">{{this.title}}<span class="role-sep">, </span>{{this.company}}</span>
+              {{else}}
+                <span class="role-title">{{this.title}}</span>
+              {{/if}}
+            </div>
+            <div class="entry-meta">
+              {{dateRange this}}{{#if this.location}} &nbsp;·&nbsp; {{this.location}}{{/if}}
+            </div>
+          </div>
+
+          {{#if this.summary}}<p class="entry-summary">{{this.summary}}</p>{{/if}}
+
+          {{#if this.summary}}
+            {{#if (hasContent this.highlights)}}<hr class="entry-rule">
+            {{else if (hasContent this.projects)}}<hr class="entry-rule">{{/if}}
+          {{/if}}
+
+          {{#if (hasContent this.highlights)}}
+            <ul>{{#each this.highlights}}<li>{{this}}</li>{{/each}}</ul>
+          {{/if}}
+
+          {{#if (hasContent this.projects)}}
+            <div class="projects-section">
+              <h4>Key Projects</h4>
+              {{#each this.projects}}
+                <div class="project">
+                  <div class="project-name">{{this.name}}</div>
+                  <p class="project-desc">{{this.description}}</p>
+                  {{#if (hasContent this.highlights)}}
+                    <ul>{{#each this.highlights}}<li>{{this}}</li>{{/each}}</ul>
+                  {{/if}}
+                </div>
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </section>
+
+    <section class="education">
+      <h2>Education</h2>
+      {{#each cv.education}}
+        <div class="education-entry">
+          <div class="entry-header">
+            <div class="entry-title">
+              <span class="role-title">{{this.qualification}}</span>
+            </div>
+            <div class="entry-meta">{{this.startYear}} – {{this.endYear}}</div>
+          </div>
+          <div class="edu-institution">{{this.institution}}</div>
+          {{#if this.description}}<p>{{this.description}}</p>{{/if}}
+        </div>
+      {{/each}}
+    </section>
+
+    {{#if (hasContent cv.interests)}}
+      <section class="interests">
+        <h2>Personal Interests</h2>
+        <ul class="interests-list">
+          {{#each cv.interests}}
+            <li><strong>{{this.name}}:</strong> {{this.description}}</li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+
+  </div>
+</body>
+</html>
